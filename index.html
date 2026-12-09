@@ -23,7 +23,7 @@
 </head>
 <body>
 <h1>100 Tekno pour Roblox</h1>
-<p class="note">Tes IDs audio Roblox (rbxassetid) se saisissent dans la colonne « ID Roblox ». Ils sont sauvegardés dans ton navigateur. Je n'ai pas inventé d'IDs : vérifie-les dans le Creator Store avant de les utiliser.</p>
+<p class="note">Tes IDs audio Roblox (rbxassetid) se saisissent dans la colonne « ID Roblox ». Ils sont sauvegardés dans ton navigateur. Les IDs pré-remplis viennent de listes communautaires en ligne, non vérifiées : teste-les dans le jeu avant de t'en servir.</p>
 
 <div class="bar">
   <input type="search" id="q" placeholder="Rechercher un titre ou un artiste…">
@@ -51,7 +51,9 @@ const seed = [
   ["Born Slippy .NUXX", "Underworld", 1996],
   ["The Bells", "Jeff Mills", 1997],
   ["Windowlicker", "Aphex Twin", 1999],
-  ["Trans-Europe Express", "Kraftwerk", 1977]
+  ["Trans-Europe Express", "Kraftwerk", 1977],
+  ["Crab Rave", "Noisestorm", 2019, "5410086218"],
+  ["Cyber Space", "Cezame", 2019, "9046476113"]
 ];
 
 // Les 88 autres emplacements sont à remplir : titre et artiste modifiables.
@@ -61,7 +63,7 @@ for (let i = 0; i < 100; i++) {
   tracks.push({
     title: s ? s[0] : "À renseigner",
     artist: s ? s[1] : "",
-    rid: ""
+    rid: s && s[3] ? "rbxassetid://" + s[3] : ""
   });
 }
 

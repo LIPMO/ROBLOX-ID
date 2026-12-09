@@ -24,7 +24,7 @@
 </head>
 <body>
 <h1>200 Rap populaire pour Roblox</h1>
-<p class="note">Tes IDs audio Roblox (rbxassetid) se saisissent dans la colonne « ID Roblox ». Ils sont sauvegardés dans ton navigateur. Je n'ai pas inventé d'IDs : vérifie-les dans le Creator Store avant de les utiliser.</p>
+<p class="note">Tes IDs audio Roblox (rbxassetid) se saisissent dans la colonne « ID Roblox ». Ils sont sauvegardés dans ton navigateur. Les IDs pré-remplis viennent de listes communautaires en ligne, non vérifiées : teste-les dans le jeu avant de t'en servir.</p>
 
 <div class="bar">
   <input type="search" id="q" placeholder="Rechercher un titre ou un artiste…">
@@ -54,15 +54,17 @@ const seed = [
   ["A Milli", "Lil Wayne", 2008],
   ["HUMBLE.", "Kendrick Lamar", 2017],
   ["Alright", "Kendrick Lamar", 2015],
-  ["God's Plan", "Drake", 2018],
+  ["God's Plan", "Drake", 2018, "1665926924"],
   ["SICKO MODE", "Travis Scott", 2018],
   ["Bodak Yellow", "Cardi B", 2017],
   ["Rockstar", "Post Malone", 2017],
   ["Mask Off", "Future", 2017],
-  ["Lucid Dreams", "Juice WRLD", 2018],
+  ["Lucid Dreams", "Juice WRLD", 2018, "8036100972"],
   ["XO Tour Llif3", "Lil Uzi Vert", 2017],
   ["Say So", "Doja Cat", 2019],
-  ["Savage", "Megan Thee Stallion", 2020]
+  ["Savage", "Megan Thee Stallion", 2020],
+  ["Industry Baby", "Lil Nas X", 2021, "7253841629"],
+  ["Chanel", "Frank Ocean", 2012, "1725273277"]
 ];
 
 // Les 178 autres emplacements sont à remplir : titre et artiste modifiables.
@@ -72,7 +74,7 @@ for (let i = 0; i < 200; i++) {
   tracks.push({
     title: s ? s[0] : "À renseigner",
     artist: s ? s[1] : "",
-    rid: ""
+    rid: s && s[3] ? "rbxassetid://" + s[3] : ""
   });
 }
 
