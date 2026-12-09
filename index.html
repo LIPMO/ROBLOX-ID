@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Tekno pour Roblox</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 24px; }
+  h1 { margin: 0 0 8px; }
+  p.note { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  input[type=search] { flex: 1; min-width: 200px; padding: 8px; border-radius: 6px; border: 1px solid #333; background: #1b1b1b; color: #eee; }
+  button { padding: 8px 14px; border-radius: 6px; border: 0; background: #3b82f6; color: #fff; cursor: pointer; }
+  button:hover { background: #2563eb; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #222; font-size: 14px; }
+  th { color: #888; font-weight: 600; }
+  td.num { color: #666; width: 48px; }
+  input.rid { width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #333; background: #1b1b1b; color: #eee; box-sizing: border-box; }
+  input.rid:focus, input[type=search]:focus { outline: 1px solid #3b82f6; }
+  .count { color: #888; font-size: 14px; margin-left: auto; align-self: center; }
+</style>
+</head>
+<body>
+<h1>100 Tekno pour Roblox</h1>
+<p class="note">Tes IDs audio Roblox (rbxassetid) se saisissent dans la colonne « ID Roblox ». Ils sont sauvegardés dans ton navigateur. Je n'ai pas inventé d'IDs : vérifie-les dans le Creator Store avant de les utiliser.</p>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Rechercher un titre ou un artiste…">
+  <button id="csv">Exporter CSV</button>
+  <span class="count" id="count"></span>
+</div>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Titre</th><th>Artiste</th><th>ID Roblox</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+const seed = [
+  ["No UFOs", "Model 500", 1985],
+  ["Strings of Life", "Derrick May", 1987],
+  ["Chime", "Orbital", 1989],
+  ["Energy Flash", "Joey Beltram", 1990],
+  ["Go", "Moby", 1991],
+  ["Xtal", "Aphex Twin", 1992],
+  ["Spastik", "Plastikman", 1993],
+  ["Minimal Nation", "Robert Hood", 1994],
+  ["Born Slippy .NUXX", "Underworld", 1996],
+  ["The Bells", "Jeff Mills", 1997],
+  ["Windowlicker", "Aphex Twin", 1999],
+  ["Trans-Europe Express", "Kraftwerk", 1977]
+];
+
+// Les 88 autres emplacements sont à remplir : titre et artiste modifiables.
+const tracks = [];
+for (let i = 0; i < 100; i++) {
+  const s = seed[i];
+  tracks.push({
+    title: s ? s[0] : "À renseigner",
+    artist: s ? s[1] : "",
+    rid: ""
+  });
+}
+
+const KEY = "tekno100-ids";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+tracks.forEach((t, i) => { if (saved[i]) t.rid = saved[i]; });
+
+const rowsEl = document.getElementById("rows");
+const qEl = document.getElementById("q");
+const countEl = document.getElementById("count");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render() {
+  const q = qEl.value.trim().toLowerCase();
+  let shown = 0;
+  rowsEl.innerHTML = tracks.map((t, i) => {
+    const match = !q || t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q);
+    if (match) shown++;
+    return `<tr style="${match ? "" : "display:none"}">
+      <td class="num">${i + 1}</td>
+      <td><input class="title" data-i="${i}" data-f="title" value="${esc(t.title)}" style="background:none;border:0;color:#eee;width:100%"></td>
+      <td><input class="title" data-i="${i}" data-f="artist" value="${esc(t.artist)}" style="background:none;border:0;color:#aaa;width:100%"></td>
+      <td><input class="rid" data-i="${i}" data-f="rid" placeholder="rbxassetid://…" value="${esc(t.rid)}"></td>
+    </tr>`;
+  }).join("");
+  countEl.textContent = shown + " / 100";
+}
+
+rowsEl.addEventListener("input", e => {
+  const el = e.target;
+  const i = +el.dataset.i, f = el.dataset.f;
+  if (f === undefined || isNaN(i)) return;
+  tracks[i][f] = el.value;
+  const ids = {};
+  tracks.forEach((t, j) => { if (t.rid) ids[j] = t.rid; });
+  localStorage.setItem(KEY, JSON.stringify(ids));
+});
+
+qEl.addEventListener("input", render);
+
+document.getElementById("csv").addEventListener("click", () => {
+  const lines = ["#,Titre,Artiste,ID Roblox"];
+  tracks.forEach((t, i) => {
+    lines.push([i + 1, t.title, t.artist, t.rid].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tekno-100-roblox.csv";
+  a.click();
+});
+
+render();
+</script>
+</body>
+</html>
